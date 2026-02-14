@@ -37,6 +37,17 @@ fun Context.checkForConnectPermission(action: () -> Unit) {
     }
 }
 
+fun Context.checkForNotificationPermission(action: () -> Unit) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ActivityCompat.checkSelfPermission(
+            this,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+    ) {
+        action()
+    }
+}
+
 @Composable
 fun Context.bluetoothLauncher(
     updateBluetoothEnabled: () -> Unit
